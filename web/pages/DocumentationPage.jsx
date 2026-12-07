@@ -17,8 +17,7 @@ export default function DocumentationPage({ onNavigate }) {
       <h2 style={sectionTitleStyle}>Coming soon</h2>
       <ul style={listStyle}>
         <li>Getting started with NocturaPDF</li>
-        <li>Reading PDFs locally (no account required)</li>
-        <li>Creating an account and syncing your library</li>
+        <li>Reading PDFs locally and managing your Local Library</li>
         <li>Dark mode and PDF color modes</li>
         <li>Keyboard shortcuts reference</li>
         <li>Installing NocturaPDF as a PWA</li>

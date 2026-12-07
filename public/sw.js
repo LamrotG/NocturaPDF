@@ -2,9 +2,7 @@
  *
  * Strategy:
  *  - App shell (same-origin static assets) → cache-first with runtime caching.
- *  - Cross-origin (Supabase API, Google auth) → network-first, never cached
- *    (auth responses must stay fresh; PDFs fetched from Supabase storage are
- *    streamed and not stored in the cache to avoid quota issues).
+ *  - Cross-origin requests are left to the browser and are never cached.
  *  - Navigation requests (/, /app, /about, …) → network-first with cache
  *    fallback to /index.html so the SPA shell loads offline.
  *  - Caches are versioned so a new deploy discards stale entries.
@@ -106,17 +104,6 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
 
   const url = new URL(request.url);
-
-  // Never cache Supabase storage PDF blobs (streamed by the browser as-is).
-  // Never cache auth endpoints — responses contain session tokens.
-  if (
-    url.hostname.includes("supabase") ||
-    url.hostname.includes("google") ||
-    url.hostname.includes("github") ||
-    url.hostname.includes("oauth")
-  ) {
-    return;
-  }
 
   // Navigation requests (SPA routes) — network-first, fall back to cached
   // index.html so the app shell is always available offline.

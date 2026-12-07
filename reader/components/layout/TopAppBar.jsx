@@ -11,8 +11,7 @@ const SHIFT = "Shift";
 const ALT = isMac ? "⌥" : "Alt";
 
 // Top application bar: Home + Menu on left, open PDF tabs in center,
-// Help + window controls on right. Profile and theme toggle have been
-// removed — profile lives in the left sidebar, app theme lives in Settings.
+// Help + window controls on right. The app theme lives in Settings.
 export default function TopAppBar({
   tabs,
   activeTabId,

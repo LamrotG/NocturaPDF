@@ -18,7 +18,7 @@ export default function AboutPage({ onNavigate }) {
         is judged by one question: does it help someone read.
       </p>
       <p style={paragraphStyle}>
-        NocturaPDF works fully offline, requires no account to read locally, and
+        NocturaPDF works fully offline, keeps your files on your device, and
         opens a file in seconds. It is meant to be simple enough to forget you
         are using it.
       </p>
@@ -26,8 +26,8 @@ export default function AboutPage({ onNavigate }) {
       <h2 style={sectionTitleStyle}>Why NocturaPDF exists</h2>
       <p style={paragraphStyle}>
         Most PDF readers try to be everything at once: file managers, editors,
-        cloud sync clients, e-signature tools. That breadth comes at a cost —
-        cluttered toolbars, accounts you never asked for, and an interface that
+        e-signature tools. That breadth comes at a cost — cluttered toolbars
+        and an interface that
         competes with the document for your attention. NocturaPDF starts from
         the opposite question: what does someone actually need while reading a
         long document late at night, and what can be left out entirely.
@@ -44,7 +44,7 @@ export default function AboutPage({ onNavigate }) {
         <li>Canvas based rendering for smooth scrolling and zoom, even on large files</li>
         <li>Tabs for working across multiple documents at once</li>
         <li>A collapsible sidebar and focus mode for a distraction free layout</li>
-        <li>Fully offline reading — an account is optional, and local files stay on your device</li>
+        <li>Fully offline reading — local files stay on your device</li>
       </ul>
 
       <h2 style={sectionTitleStyle}>Who it's for</h2>

@@ -10,7 +10,7 @@ const navLinkStyle = {
 };
 
 // Shared top bar for every public page (landing, About, Documentation,
-// Developers, sign in/up). The logo itself acts as "Home" — clicking it
+// Developers). The logo itself acts as "Home" — clicking it
 // returns to the landing page. Navigation: About, Documentation, Developers.
 export default function SiteHeader({ onNavigate }) {
   return (
@@ -60,7 +60,7 @@ export default function SiteHeader({ onNavigate }) {
 
         <div style={{ justifySelf: "end" }}>
           <button
-            onClick={() => onNavigate("/signup")}
+            onClick={() => onNavigate("/app")}
             style={{
               padding: "8px 16px",
               fontSize: 14,
@@ -71,7 +71,7 @@ export default function SiteHeader({ onNavigate }) {
               cursor: "pointer",
             }}
           >
-            Get Started
+            Open Reader
           </button>
         </div>
       </div>

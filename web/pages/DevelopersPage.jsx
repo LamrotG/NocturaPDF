@@ -89,8 +89,7 @@ export default function DevelopersPage({ onNavigate }) {
       <p style={paragraphStyle}>
         NocturaPDF is a client-side Progressive Web App. The application runs
         primarily in the browser and separates the reading interface, document
-        rendering, persistence, authentication, and optional cloud services
-        into focused layers.
+        rendering, local persistence, and offline support into focused layers.
       </p>
 
       <Term label="Application">
@@ -110,12 +109,6 @@ export default function DevelopersPage({ onNavigate }) {
         Local PDF files are stored using the Origin Private File System (OPFS).
         IndexedDB stores document metadata and application state associated with
         those files.
-      </Term>
-
-      <Term label="Cloud Services">
-        Supabase provides the optional backend layer for authentication, cloud
-        storage, and synchronization. Cloud functionality is intentionally
-        separated from the local reading experience.
       </Term>
 
       <Term label="Offline Runtime">
@@ -144,11 +137,6 @@ export default function DevelopersPage({ onNavigate }) {
         persistent application state.
       </Term>
 
-      <Term label="Authentication & Cloud">
-        Supabase Authentication, PostgreSQL, and Storage for optional accounts
-        and cloud synchronization.
-      </Term>
-
       <Term label="State Management">
         React Context and useReducer. No external state-management library is
         required.
@@ -163,8 +151,7 @@ export default function DevelopersPage({ onNavigate }) {
 
       <p style={paragraphStyle}>
         NocturaPDF uses separate storage layers depending on the type and
-        lifetime of the data. This keeps local documents independent from
-        optional account and cloud functionality.
+        lifetime of the data. Documents and reading state remain on the device.
       </p>
 
       <Term label="Temporary">
@@ -183,15 +170,9 @@ export default function DevelopersPage({ onNavigate }) {
         information required to identify and manage documents across sessions.
       </Term>
 
-      <Term label="Cloud">
-        Authenticated users can use the optional Supabase layer for cloud
-        storage and synchronization across devices.
-      </Term>
-
       <p style={paragraphStyle}>
-        The separation is intentional: local reading does not depend on cloud
-        services, and enabling an account does not require moving the entire
-        reading workflow to the cloud.
+        The separation is intentional: local reading and document storage do
+        not depend on remote services.
       </p>
 
       <h2 style={sectionTitleStyle}>Project Structure</h2>
@@ -234,9 +215,6 @@ public/
 ├── manifest.webmanifest
 └── sw.js              Service worker
 
-supabase/
-└── schema.sql         Database schema
-
 scripts/
 └── generate-icons.ps1 PWA icon generation`}
       </pre>
@@ -245,21 +223,16 @@ scripts/
 
       <p style={paragraphStyle}>
         Local-first behavior is one of the core architectural decisions in
-        NocturaPDF. Reading a local PDF should not require authentication,
-        network access, or a remote backend.
+        NocturaPDF. Reading a local PDF should not require network access or a
+        remote backend.
       </p>
 
       <ul style={listStyle}>
-        <li>Local documents remain on the user's device by default.</li>
-        <li>Cloud functionality is optional.</li>
+        <li>Documents and reading state are stored on the user's device.</li>
         <li>The reader is designed to continue working offline.</li>
         <li>
-          Authentication is only required for features that depend on an
-          account.
-        </li>
-        <li>
           The application does not require a traditional server runtime for
-          local reading.
+          reading.
         </li>
       </ul>
 
@@ -356,24 +329,11 @@ npm install`}
 {`npm run lint`}
       </pre>
 
-      <h2 style={sectionTitleStyle}>Optional Supabase Development</h2>
+      <h2 style={sectionTitleStyle}>Offline Development</h2>
 
       <p style={paragraphStyle}>
-        Supabase is optional during development. The local reader can be
-        developed and tested without configuring an account or cloud backend.
-      </p>
-
-      <p style={paragraphStyle}>
-        To enable authentication and cloud functionality, create a Supabase
-        project, apply the database schema in{" "}
-        <code>supabase/schema.sql</code>, and configure the required environment
-        variables using the project's environment template.
-      </p>
-
-      <p style={paragraphStyle}>
-        Keeping this integration optional is important: changes to cloud
-        functionality should not introduce a dependency on the network for
-        local PDF reading.
+        The local reader can be developed and tested without configuring a
+        remote backend. Keep local PDF reading independent of network access.
       </p>
 
       <h2 style={sectionTitleStyle}>Engineering Principles</h2>
@@ -434,10 +394,8 @@ npm install`}
       </p>
 
       <p style={paragraphStyle}>
-        When cloud functionality is enabled, developers should treat
-        authentication, storage permissions, database policies, and document
-        synchronization as separate security boundaries. Local-first behavior
-        should remain intact when cloud services are unavailable.
+        Documents remain on the user's device while reading. Avoid introducing
+        network dependencies into local PDF reading or document storage.
       </p>
 
       <h2 style={sectionTitleStyle}>Further Reading</h2>

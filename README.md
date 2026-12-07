@@ -3,9 +3,9 @@
 A dark, focused, offline-first PDF reader for the browser — installable as a
 Progressive Web App (PWA).
 
-NocturaPDF is intentionally minimal: no account required for local reading, no
-forced cloud sync. Open a PDF and read it, with a dark mode that recolors the
-interface without distorting the page itself.
+NocturaPDF is intentionally minimal: no accounts, cloud services, or network
+dependency for reading. Open a PDF and read it, with a dark mode that recolors
+the interface without distorting the page itself.
 
 ## Features
 
@@ -14,8 +14,7 @@ interface without distorting the page itself.
 - Tabs for reading multiple documents at once
 - Collapsible sidebar and a distraction-free focus mode
 - Offline-first PWA (installable, works without a network after first load)
-- Account is optional — local files stay on your device
-- Optional account for syncing your library across devices
+- No account or cloud service — documents stay on your device
 
 ## Technology stack
 
@@ -27,8 +26,6 @@ interface without distorting the page itself.
 - **Runtime:** Progressive Web App with a service worker for offline support
 - **Local storage:** OPFS (Origin Private File System) for the Local Library,
   IndexedDB for metadata
-- **Auth & cloud sync (optional):** Supabase (Authentication, PostgreSQL,
-  Storage)
 - **Build tooling:** Vite
 - **State management:** React Context + `useReducer`, no external state
   library
@@ -55,18 +52,6 @@ Run the app in the browser with hot reload:
 ```bash
 npm run dev
 ```
-
-### Optional Supabase setup
-
-To enable accounts and cloud sync:
-
-1. Create a project at [supabase.com](https://supabase.com).
-2. In Supabase, open **SQL Editor** and run the contents of
-   [`supabase/schema.sql`](supabase/schema.sql).
-3. Copy `.env.example` to `.env` and fill in your project URL and anon key.
-
-Without Supabase configured, the app still works — you can read PDFs locally
-with no account.
 
 ### Linting
 
@@ -99,13 +84,11 @@ src/
     reader/        PDF viewing surface (PdfViewer, PageCanvas, EmptyState)
   features/
     darkmode/      Dark-mode color remapping engine for rendered pages
-  hooks/           React hooks (routing, keyboard shortcuts, theme, auth, ...)
-  pages/           Public site pages (Landing, About, Docs, Developers, Sign In/Up)
-  services/        Persistence (localStorage, OPFS, IndexedDB, Supabase)
+  hooks/           React hooks (routing, keyboard shortcuts, theme, ...)
+  pages/           Public site pages (Landing, About, Docs, Developers)
+  services/        Local persistence (localStorage, OPFS, IndexedDB)
   store/           App-wide state (open tabs, active document)
   utils/           Small shared helpers and constants
-supabase/
-  schema.sql       Supabase schema (run in SQL Editor)
 scripts/
   generate-icons.ps1   Regenerates PWA icons from build/icon.png
 ```

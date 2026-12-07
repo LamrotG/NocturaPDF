@@ -1,7 +1,7 @@
 import React from "react";
 
 // Shared footer for every public page (landing, About, Documentation,
-// Developers, sign in/up). No "Get App" link — the app is a PWA now.
+// Developers). No "Get App" link — the app is a PWA now.
 export default function SiteFooter({ onNavigate }) {
   const year = new Date().getFullYear();
   return (

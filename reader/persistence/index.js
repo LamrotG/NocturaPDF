@@ -10,7 +10,6 @@ export {
   getAllDocuments,
   getRecentDocuments,
   getLocalLibraryDocuments,
-  getCloudLibraryDocuments,
   addToLocalLibrary,
   removeFromLocalLibrary,
   recordDocumentOpen,

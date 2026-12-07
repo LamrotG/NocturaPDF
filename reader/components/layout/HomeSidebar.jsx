@@ -1,56 +1,20 @@
 import React from "react";
-import { SettingsIcon, ListIcon, GridIcon } from "../icons.jsx";
+import { SettingsIcon } from "../icons.jsx";
 
 const NAV_ITEMS = [
   { id: "recent", label: "Recents"},
   { id: "local", label: "Local Library"},
-  { id: "cloud", label: "Cloud Library"},
 ];
-
-const PRESET_AVATAR_COLORS = ["#4caf50", "#ff9800", "#ffc107", "#9c27b0", "#2196f3"];
-
-function Avatar({ profile, size = 32 }) {
-  const color = profile?.avatar_color || PRESET_AVATAR_COLORS[0];
-  const initial = (profile?.name || "U").charAt(0).toUpperCase();
-  return (
-    <div
-      style={{
-        width: size,
-        height: size,
-        borderRadius: "50%",
-        background: color,
-        color: "#fff",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        fontSize: size * 0.45,
-        fontWeight: 600,
-        flexShrink: 0,
-        overflow: "hidden",
-      }}
-    >
-      {profile?.avatar_url ? (
-        <img src={profile.avatar_url} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-      ) : (
-        initial
-      )}
-    </div>
-  );
-}
 
 /**
  * Left sidebar for the Home/dashboard view.
- * Navigation: Recents, Local Library, Cloud Library.
- * Bottom: Settings + Profile.
+ * Navigation: Recents, Local Library.
+ * Bottom: Settings.
  */
 export default function HomeSidebar({
   activeView,
   onSelectView,
   onOpenSettings,
-  onOpenProfile,
-  onSignIn,
-  isSignedIn,
-  profile,
 }) {
   return (
     <div
@@ -96,7 +60,7 @@ export default function HomeSidebar({
         })}
       </nav>
 
-      {/* Bottom: Settings + Profile */}
+      {/* Bottom: Settings */}
       <div style={{ borderTop: "1px solid var(--border)", padding: "8px" }}>
         <button
           onClick={onOpenSettings}
@@ -119,28 +83,6 @@ export default function HomeSidebar({
           Settings
         </button>
 
-        <button
-          onClick={isSignedIn ? onOpenProfile : onSignIn}
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 10,
-            width: "100%",
-            padding: "8px 10px",
-            borderRadius: 8,
-            border: "none",
-            background: "transparent",
-            color: "var(--text-h)",
-            fontSize: 13,
-            cursor: "pointer",
-            textAlign: "left",
-          }}
-        >
-          <Avatar profile={profile} size={28} />
-          <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-            {isSignedIn ? profile?.name || "Profile" : "Sign In"}
-          </span>
-        </button>
       </div>
     </div>
   );

@@ -83,8 +83,7 @@ export async function resolveDocumentRecord(file, pdfDoc) {
     lastOpened: now,
     lastPage: 1,
     readingPosition: null,
-    libraryType: null, // null | "local" | "cloud"
-    cloudId: null,
+    libraryType: null,
   };
   return doc;
 }

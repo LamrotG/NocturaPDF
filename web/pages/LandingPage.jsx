@@ -19,8 +19,8 @@ const FEATURES = [
   },
   {
     icon: NoAccountIcon,
-    title: "Account is optional, files stay local.",
-    description: "Read PDFs without signing in — your files never leave your device.",
+    title: "No account, files stay local.",
+    description: "Your PDFs stay on your device while you read, including offline.",
   },
   {
     icon: InstantIcon,
@@ -44,7 +44,7 @@ const FEATURES = [
   },
 ];
 
-function Hero({ onStartReading, onNavigate }) {
+function Hero({ onStartReading }) {
   return (
     <div
       style={{
@@ -85,21 +85,6 @@ function Hero({ onStartReading, onNavigate }) {
           }}
         >
           Start Reading in Browser
-        </button>
-        <button
-          onClick={() => onNavigate("/signin")}
-          style={{
-            padding: "12px 24px",
-            fontSize: 15,
-            fontWeight: 600,
-            borderRadius: 10,
-            border: "1px solid var(--border)",
-            background: "transparent",
-            color: "var(--text-h)",
-            cursor: "pointer",
-          }}
-        >
-          Sign In
         </button>
       </div>
     </div>
@@ -163,7 +148,7 @@ export default function LandingPage({ onStartReading, onNavigate }) {
   return (
     <div style={{ minHeight: "100vh", background: "var(--bg)", color: "var(--text)" }}>
       <SiteHeader onNavigate={onNavigate} />
-      <Hero onStartReading={onStartReading} onNavigate={onNavigate} />
+      <Hero onStartReading={onStartReading} />
       <Features />
       <SiteFooter onNavigate={onNavigate} />
     </div>

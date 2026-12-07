@@ -2,7 +2,6 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { UiThemeProvider, useUiTheme } from "./hooks/useUiTheme.js";
 import { PdfColorModeProvider, usePdfColorMode } from "./hooks/usePdfColorMode.js";
 import { AppStoreProvider, useAppStore } from "./store/appstore.js";
-import { AuthProvider, useAuth } from "./hooks/useAuth.js";
 import { useKeyboard } from "./hooks/useKeyboard.js";
 import { useRoute, isStandalonePwa } from "./hooks/useRoute.js";
 import { themeToCssVars } from "./utils/themeCssVars.js";
@@ -17,21 +16,16 @@ import PdfSearch from "./components/reader/PdfSearch.jsx";
 import TextSelectionActions from "./components/reader/TextSelectionActions.jsx";
 import PdfToolsPanel from "./components/reader/PdfToolsPanel.jsx";
 import SettingsPage from "./pages/SettingsPage.jsx";
-import ProfileSettingsPage from "./pages/ProfileSettingsPage.jsx";
 import PropertiesDialog from "./components/dialogs/PropertiesDialog.jsx";
 import KeyboardShortcutsDialog from "./components/dialogs/KeyboardShortcutsDialog.jsx";
 import AboutDialog from "./components/dialogs/AboutDialog.jsx";
 import AboutThemesDialog from "./components/dialogs/AboutThemesDialog.jsx";
 
-// Website pages — imported from the web/ directory for the auth flow.
-// The reader redirects to the website for sign-in/account creation.
+// Public website pages — imported from the web/ directory.
 import LandingPage from "../web/pages/LandingPage.jsx";
 import AboutPage from "../web/pages/AboutPage.jsx";
 import DevelopersPage from "../web/pages/DevelopersPage.jsx";
 import DocumentationPage from "../web/pages/DocumentationPage.jsx";
-import SignInPage from "../web/pages/SignInPage.jsx";
-import SignUpPage from "../web/pages/SignUpPage.jsx";
-import ResetPasswordPage from "../web/pages/ResetPasswordPage.jsx";
 
 const APP_WEBSITE = "https://github.com/LamrotG/NocturaPDF";
 const USER_MANUAL_URL = "https://github.com/LamrotG/NocturaPDF#readme";
@@ -51,12 +45,10 @@ async function savePdfToFile(file, suggestedName) {
   URL.revokeObjectURL(url);
 }
 
-function Shell({ showHomeView = false, showSettingsView = false, showProfileView = false, onGoHome, onNavigateReader, onNavigate }) {
+function Shell({ showHomeView = false, showSettingsView = false, onGoHome, onNavigateReader, onNavigate }) {
   const { resolvedTheme } = useUiTheme();
   const { colorModeId: defaultColorModeId, setDefaultColorModeId, colorModes } = usePdfColorMode();
   const { tabs, activeTabId, activeTab, openTab, closeTab, setActiveTab, updateTab } = useAppStore();
-  const { isSignedIn, profile } = useAuth();
-
   const rootRef = useRef(null);
   const fileInputRef = useRef(null);
   const viewerContainerRef = useRef(null);
@@ -655,8 +647,6 @@ function Shell({ showHomeView = false, showSettingsView = false, showProfileView
 
           {showSettingsView ? (
             <SettingsPage onNavigate={onNavigate} />
-          ) : showProfileView ? (
-            <ProfileSettingsPage onNavigate={onNavigate} />
           ) : showHomeView || !activeTab ? (
             <ReaderHome
               onOpenFile={handleOpenFileDialog}
@@ -664,10 +654,6 @@ function Shell({ showHomeView = false, showSettingsView = false, showProfileView
               activeView={activeView}
               onSelectView={setActiveView}
               onOpenSettings={() => onNavigate("/settings")}
-              onOpenProfile={() => onNavigate("/profile")}
-              onSignIn={() => onNavigate("/signin")}
-              isSignedIn={isSignedIn}
-              profile={profile}
             />
           ) : null}
 
@@ -803,55 +789,25 @@ function AppRoot() {
   const effectivePath = standalone && path === "/" ? "/app" : path;
 
   // ── Reader routes ────────────────────────────────────────────────────
-  // /app  = Home dashboard (Recents, Local, Cloud, Settings, Profile).
+  // /app  = Home dashboard (Recents, Local Library, Settings).
   // /reader = the PDF viewer; Home/Menu return to /app.
-  // /settings, /profile = reader chrome with the corresponding page.
+  // /settings = reader chrome with the corresponding page.
   const isReaderApp =
     effectivePath.startsWith("/app") ||
     effectivePath.startsWith("/reader") ||
-    effectivePath.startsWith("/settings") ||
-    effectivePath.startsWith("/profile");
+    effectivePath.startsWith("/settings");
 
   if (isReaderApp) {
     const showHomeView = effectivePath.startsWith("/app");
     const showSettingsView = effectivePath.startsWith("/settings");
-    const showProfileView = effectivePath.startsWith("/profile");
     return (
       <Shell
         showHomeView={showHomeView}
         showSettingsView={showSettingsView}
-        showProfileView={showProfileView}
         onGoHome={() => navigate("/app")}
         onNavigateReader={() => navigate("/reader")}
         onNavigate={navigate}
       />
-    );
-  }
-
-  // ── Website routes (auth flow) ───────────────────────────────────────
-  // The reader redirects to the website for sign-in/account creation.
-  // After successful auth, the user is redirected back to the reader.
-  if (effectivePath.startsWith("/signin")) {
-    return (
-      <div style={cssVars}>
-        <SignInPage onNavigate={navigate} />
-      </div>
-    );
-  }
-
-  if (effectivePath.startsWith("/signup")) {
-    return (
-      <div style={cssVars}>
-        <SignUpPage onNavigate={navigate} />
-      </div>
-    );
-  }
-
-  if (effectivePath.startsWith("/reset-password")) {
-    return (
-      <div style={cssVars}>
-        <ResetPasswordPage onNavigate={navigate} />
-      </div>
     );
   }
 
@@ -891,13 +847,11 @@ function AppRoot() {
 export default function App() {
   return (
     <UiThemeProvider>
-      <AuthProvider>
-        <AppStoreProvider>
-          <PdfColorModeProvider>
-            <AppRoot />
-          </PdfColorModeProvider>
-        </AppStoreProvider>
-      </AuthProvider>
+      <AppStoreProvider>
+        <PdfColorModeProvider>
+          <AppRoot />
+        </PdfColorModeProvider>
+      </AppStoreProvider>
     </UiThemeProvider>
   );
 }

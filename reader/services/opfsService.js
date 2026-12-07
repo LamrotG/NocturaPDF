@@ -4,13 +4,13 @@
  * OPFS gives the app a private, origin-scoped filesystem that persists
  * across sessions and is not visible to the user's normal file system.
  * This is where "Local Library" PDFs live — they stay fully on-device and
- * are never uploaded unless the user explicitly syncs them to the cloud.
+ * remain on-device and are not sent to a remote service.
  *
  * Files are stored as:
  *   /nocturapdf/<sha256-of-content>.pdf
  *
  * The content hash doubles as the stable `local_key` used to correlate
- * reading metadata in IndexedDB (and later in Supabase when synced).
+ * reading metadata in IndexedDB.
  */
 
 const ROOT_DIR = "nocturapdf";

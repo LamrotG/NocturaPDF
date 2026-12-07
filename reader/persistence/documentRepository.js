@@ -6,10 +6,7 @@
 import { openDatabase, tx, getOne, putOne, getAll } from "./database.js";
 import { resolveDocumentRecord } from "./documentIdentity.js";
 
-export const LIBRARY_TYPE = {
-  LOCAL: "local",
-  CLOUD: "cloud",
-};
+export const LIBRARY_TYPE = { LOCAL: "local" };
 
 export async function getDocument(id) {
   return getOne("documents", id);
@@ -46,21 +43,6 @@ export async function getLocalLibraryDocuments() {
     const store = t.objectStore("documents");
     const index = store.index("libraryType");
     const req = index.getAll(LIBRARY_TYPE.LOCAL);
-    req.onsuccess = () => resolve(req.result || []);
-    req.onerror = () => reject(req.error);
-  });
-}
-
-/**
- * Get documents marked as Cloud Library.
- */
-export async function getCloudLibraryDocuments() {
-  const db = await openDatabase();
-  return new Promise((resolve, reject) => {
-    const t = db.transaction("documents", "readonly");
-    const store = t.objectStore("documents");
-    const index = store.index("libraryType");
-    const req = index.getAll(LIBRARY_TYPE.CLOUD);
     req.onsuccess = () => resolve(req.result || []);
     req.onerror = () => reject(req.error);
   });
