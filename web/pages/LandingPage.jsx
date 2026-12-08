@@ -150,7 +150,7 @@ export default function LandingPage({ onStartReading, onNavigate }) {
       <SiteHeader onNavigate={onNavigate} />
       <Hero onStartReading={onStartReading} />
       <Features />
-      <SiteFooter onNavigate={onNavigate} />
+      <SiteFooter />
     </div>
   );
 }

@@ -14,7 +14,7 @@ export default function PageShell({ title, onNavigate, children }) {
         {children}
       </div>
 
-      <SiteFooter onNavigate={onNavigate} />
+      <SiteFooter />
     </div>
   );
 }
