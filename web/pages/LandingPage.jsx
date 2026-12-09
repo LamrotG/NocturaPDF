@@ -1,7 +1,8 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import "./landing.css";
 import SiteHeader from "../components/SiteHeader.jsx";
 import SiteFooter from "../components/SiteFooter.jsx";
+import { PlusIcon } from "../../reader/components/icons.jsx";
 import {
   FocusIcon,
   InstantIcon,
@@ -124,12 +125,108 @@ function Features() {
   );
 }
 
+const FAQ_ITEMS = [
+  {
+    question: "Is NocturaPDF free to use?",
+    answer: "Yes. NocturaPDF is free to use, with no premium tier.",
+  },
+  {
+    question: "Do I need an account?",
+    answer: "No. You can open the reader and start reading without creating an account.",
+  },
+  {
+    question: "Are my PDF files uploaded or stored online?",
+    answer: "No. Your PDFs stay on your device while you read; NocturaPDF doesn’t upload them to a server.",
+  },
+  {
+    question: "Can I read PDFs without an internet connection?",
+    answer: "Yes. NocturaPDF supports offline reading. You may need an internet connection to open the website the first time.",
+  },
+  {
+    question: "How do I open a PDF?",
+    answer: <>Select <strong>Open Reader</strong>, then choose a PDF from your device.</>,
+  },
+  {
+    question: "Can I read large PDFs?",
+    answer: "Yes. NocturaPDF is designed for smooth scrolling and zooming, including with large files. Actual performance can vary depending on your device and the PDF.",
+  },
+];
+
+function FAQ() {
+  const [openIndex, setOpenIndex] = useState(null);
+  const faqRef = useRef(null);
+
+  useEffect(() => {
+    if (openIndex === null) return undefined;
+
+    function handlePointerDown(event) {
+      if (faqRef.current && !faqRef.current.contains(event.target)) {
+        setOpenIndex(null);
+      }
+    }
+
+    function handleKeyDown(event) {
+      if (event.key === "Escape") setOpenIndex(null);
+    }
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [openIndex]);
+
+  return (
+    <section className="np-faq" ref={faqRef}>
+      <h2>Frequently Asked Questions</h2>
+      <div className="np-faq-list">
+        {FAQ_ITEMS.map(({ question, answer }, index) => {
+          const isOpen = openIndex === index;
+          const questionId = `np-faq-question-${index}`;
+          const answerId = `np-faq-answer-${index}`;
+
+          return (
+            <div className="np-faq-item" key={question}>
+              <button
+                className="np-faq-question"
+                id={questionId}
+                type="button"
+                aria-expanded={isOpen}
+                aria-controls={answerId}
+                onClick={() => setOpenIndex(isOpen ? null : index)}
+              >
+                <span>{question}</span>
+                <PlusIcon
+                  className={`np-faq-toggle${isOpen ? " is-open" : ""}`}
+                  size={22}
+                  aria-hidden="true"
+                />
+              </button>
+              <div
+                className="np-faq-answer"
+                id={answerId}
+                role="region"
+                aria-labelledby={questionId}
+                hidden={!isOpen}
+              >
+                <p>{answer}</p>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
 export default function LandingPage({ onStartReading, onNavigate }) {
   return (
     <div style={{ minHeight: "100vh", background: "var(--bg)", color: "var(--text)" }}>
       <SiteHeader onNavigate={onNavigate} />
       <Hero onStartReading={onStartReading} />
       <Features />
+      <FAQ />
       <div className="np-footer-artwork">
         <img
           className="np-footer-artwork-image"
