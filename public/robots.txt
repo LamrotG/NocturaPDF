@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://noctura-pdf.vercel.app/sitemap.xml

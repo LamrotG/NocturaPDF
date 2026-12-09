@@ -51,7 +51,7 @@ function Hero({ onStartReading }) {
   return (
     <section className="np-hero">
       <div className="np-hero-copy">
-        <h1>A dark, focused space for long reads.</h1>
+        <h1>A dark PDF reader for focused long reads.</h1>
         <p>
           Built for students and professionals reading long PDFs. Dark mode
           reduces eye strain and keeps the page calm, clear, and free of

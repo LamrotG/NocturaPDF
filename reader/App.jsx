@@ -29,6 +29,45 @@ import DocumentationPage from "../web/pages/DocumentationPage.jsx";
 
 const APP_WEBSITE = "https://github.com/LamrotG/NocturaPDF";
 const USER_MANUAL_URL = "https://github.com/LamrotG/NocturaPDF#readme";
+const SEO_SITE_ORIGIN = "https://noctura-pdf.vercel.app";
+
+const SEO_PAGE_CONTENT = {
+  "/": {
+    title: "NocturaPDF | Free Dark PDF Reader for Offline Reading",
+    description: "Use NocturaPDF as a free dark PDF reader in your browser. Open PDFs locally, customize reading themes, and continue reading offline after your first visit.",
+  },
+  "/about": {
+    title: "About NocturaPDF | A Focused Dark PDF Reader",
+    description: "Learn about NocturaPDF, a free, offline-first PDF reader with focused reading tools and local file storage.",
+  },
+  "/docs": {
+    title: "NocturaPDF Documentation | Coming Soon",
+    description: "The NocturaPDF user documentation is being prepared. It will cover local PDF reading, themes, keyboard shortcuts, and installing the reader as a PWA.",
+    noindex: true,
+  },
+  "/developers": {
+    title: "NocturaPDF Developers | Architecture and Contributions",
+    description: "Explore the architecture, development setup, and contribution guidelines for the NocturaPDF browser-based PDF reader.",
+  },
+  "/reader": {
+    title: "NocturaPDF Reader",
+    description: "Open and read PDF documents with NocturaPDF.",
+    noindex: true,
+  },
+};
+
+function getSeoPageContent(path) {
+  const isReaderRoute =
+    path.startsWith("/app") ||
+    path.startsWith("/reader") ||
+    path.startsWith("/settings");
+  const pagePath = ["/about", "/docs", "/developers"].find((route) => path.startsWith(route)) || "/";
+  const content = isReaderRoute ? SEO_PAGE_CONTENT["/reader"] : SEO_PAGE_CONTENT[pagePath];
+  return {
+    ...content,
+    canonical: `${SEO_SITE_ORIGIN}${isReaderRoute ? path : pagePath}`,
+  };
+}
 
 // ── Save / Save As helpers ─────────────────────────────────────────────
 // In a PWA, "Save" writes back to the original file when possible (OPFS
@@ -787,6 +826,30 @@ function AppRoot() {
   // Installed PWA opens directly into the reader — never the marketing site.
   const standalone = isStandalonePwa();
   const effectivePath = standalone && path === "/" ? "/app" : path;
+  const seoPage = useMemo(() => getSeoPageContent(effectivePath), [effectivePath]);
+
+  useEffect(() => {
+    document.title = seoPage.title;
+    document.querySelector('meta[name="description"]')?.setAttribute("content", seoPage.description);
+    document.querySelector('link[rel="canonical"]')?.setAttribute("href", seoPage.canonical);
+    document.querySelector('meta[property="og:title"]')?.setAttribute("content", seoPage.title);
+    document.querySelector('meta[property="og:description"]')?.setAttribute("content", seoPage.description);
+    document.querySelector('meta[property="og:url"]')?.setAttribute("content", seoPage.canonical);
+    document.querySelector('meta[name="twitter:title"]')?.setAttribute("content", seoPage.title);
+    document.querySelector('meta[name="twitter:description"]')?.setAttribute("content", seoPage.description);
+
+    let robotsMeta = document.querySelector('meta[name="robots"]');
+    if (seoPage.noindex) {
+      if (!robotsMeta) {
+        robotsMeta = document.createElement("meta");
+        robotsMeta.name = "robots";
+        document.head.appendChild(robotsMeta);
+      }
+      robotsMeta.content = "noindex, nofollow";
+    } else {
+      robotsMeta?.remove();
+    }
+  }, [seoPage]);
 
   // ── Reader routes ────────────────────────────────────────────────────
   // /app  = Home dashboard (Recents, Local Library, Settings).
