@@ -10,6 +10,8 @@ import {
   OfflineIcon,
   SpeedIcon,
 } from "../../reader/components/icons.jsx";
+import heroArtwork from "../main.png";
+import footerArtwork from "../footer.png";
 
 const FEATURES = [
   {
@@ -46,54 +48,32 @@ const FEATURES = [
 
 function Hero({ onStartReading }) {
   return (
-    <div
-      style={{
-        maxWidth: 720,
-        margin: "0 auto",
-        padding: "96px 24px 72px",
-        textAlign: "center",
-      }}
-    >
-      <h1
-        style={{
-          fontSize: 44,
-          lineHeight: 1.15,
-          letterSpacing: -0.5,
-          margin: "0 0 16px",
-          color: "var(--text-h)",
-        }}
-      >
-        A dark, focused space for long reads.
-      </h1>
-      <p style={{ fontSize: 17, color: "var(--text)", margin: "0 0 40px" }}>
-        Built for students and professionals reading long PDFs. Dark mode reduces
-        eye strain and keeps the page calm, clear, and free of distraction.
-      </p>
-      <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
-        <button
-          className="np-btn-primary"
-          onClick={onStartReading}
-          style={{
-            padding: "12px 24px",
-            fontSize: 15,
-            fontWeight: 600,
-            borderRadius: 10,
-            border: "1px solid var(--accent)",
-            background: "var(--accent)",
-            color: "#fff",
-            cursor: "pointer",
-          }}
-        >
-          Start Reading in Browser
-        </button>
+    <section className="np-hero">
+      <div className="np-hero-copy">
+        <h1>A dark, focused space for long reads.</h1>
+        <p>
+          Built for students and professionals reading long PDFs. Dark mode
+          reduces eye strain and keeps the page calm, clear, and free of
+          distraction.
+        </p>
+        <div className="np-hero-actions">
+          <button className="np-btn-primary" onClick={onStartReading}>
+            Start Reading in Browser
+          </button>
+        </div>
       </div>
-    </div>
+      <img
+        className="np-hero-artwork"
+        src={heroArtwork}
+        alt="A person reading a document on a laptop"
+      />
+    </section>
   );
 }
 
 function Features() {
   return (
-    <div style={{ maxWidth: 960, margin: "0 auto", padding: "0 24px 80px" }}>
+    <section className="np-features">
       <h2
         style={{
           fontSize: 22,
@@ -140,7 +120,7 @@ function Features() {
           </div>
         ))}
       </div>
-    </div>
+    </section>
   );
 }
 
@@ -150,6 +130,13 @@ export default function LandingPage({ onStartReading, onNavigate }) {
       <SiteHeader onNavigate={onNavigate} />
       <Hero onStartReading={onStartReading} />
       <Features />
+      <div className="np-footer-artwork">
+        <img
+          className="np-footer-artwork-image"
+          src={footerArtwork}
+          alt="A person reading on a tablet"
+        />
+      </div>
       <SiteFooter />
     </div>
   );

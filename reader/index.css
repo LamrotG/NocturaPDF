@@ -12,9 +12,9 @@
     rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
 
  
-  --sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --heading: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --mono: ui-monospace, 'Cascadia Code', 'Segoe UI Mono', Consolas, 'Courier New', monospace;
+  --sans: 'Google Sans', Arial, sans-serif;
+  --heading: 'Google Sans', Arial, sans-serif;
+  --mono: 'Google Sans', Arial, sans-serif;
 
 
 
@@ -35,6 +35,13 @@
 
 body {
   margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: var(--sans);
 }
 
 #root {

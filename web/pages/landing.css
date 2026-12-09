@@ -4,6 +4,14 @@
 
 .np-btn-primary {
   transition: background-color 160ms ease, border-color 160ms ease;
+  padding: 12px 24px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 10px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
 }
 
 .np-btn-primary:hover {
@@ -17,15 +25,112 @@
   gap: 20px;
 }
 
+.np-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 64px);
+  box-sizing: border-box;
+  max-width: 1152px;
+  min-height: calc(100vh - 65px);
+  min-height: calc(100svh - 65px);
+  margin: 0 auto;
+  padding: 48px 24px;
+}
+
+.np-hero-copy {
+  text-align: left;
+}
+
+.np-hero-copy h1 {
+  margin: 0 0 20px;
+  font-size: clamp(38px, 4.2vw, 56px);
+  line-height: 1.08;
+  letter-spacing: -1.5px;
+}
+
+.np-hero-copy p {
+  max-width: 480px;
+  margin: 0 0 32px;
+  color: var(--text);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.np-hero-actions {
+  display: flex;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.np-hero-artwork {
+  display: block;
+  width: 100%;
+  max-height: min(64vh, 640px);
+  object-fit: contain;
+}
+
+.np-features {
+  max-width: 1008px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+.np-features h2 {
+  margin: 0 0 32px;
+  text-align: center;
+}
+
+.np-footer-artwork {
+  overflow: hidden;
+  width: calc(100% - 48px);
+  max-width: 960px;
+  aspect-ratio: 2064 / 597;
+  margin: 0 auto;
+}
+
+.np-footer-artwork-image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 @media (max-width: 860px) {
   .np-features-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .np-hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 24px;
   }
 }
 
 @media (max-width: 560px) {
   .np-features-grid {
     grid-template-columns: 1fr;
+  }
+
+  .np-hero {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    min-height: calc(100vh - 65px);
+    min-height: calc(100svh - 65px);
+    padding: 36px 24px;
+  }
+
+  .np-hero-copy h1 {
+    font-size: clamp(36px, 10vw, 46px);
+  }
+
+  .np-hero-copy p {
+    font-size: 16px;
+    margin-bottom: 24px;
+  }
+
+  .np-hero-artwork {
+    max-height: 38vh;
   }
 }
 
