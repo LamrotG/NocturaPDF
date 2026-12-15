@@ -1,0 +1,405 @@
+.np-about {
+  display: block;
+}
+
+.np-about-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.72fr);
+  align-items: end;
+  gap: clamp(24px, 5vw, 64px);
+  margin-bottom: 72px;
+  padding: 24px 0 40px;
+  border-bottom: 1px solid var(--border);
+}
+
+.np-about-kicker,
+.np-about-label {
+  margin: 0 0 12px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.np-about-hero h1 {
+  max-width: 620px;
+  margin: 0;
+  color: var(--text-h);
+  font-size: clamp(40px, 6vw, 64px);
+  line-height: 1.05;
+  letter-spacing: -2px;
+}
+
+.np-about-hero-copy {
+  margin: 0 0 4px;
+  color: var(--text);
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.np-about-section {
+  margin: 0 0 72px;
+}
+
+.np-about-section-heading {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  margin-bottom: 24px;
+}
+
+.np-about-section-heading > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.np-about-section-heading .np-about-label {
+  margin: 3px 0 6px;
+}
+
+.np-about-section-heading h2 {
+  max-width: 760px;
+  margin: 0;
+  color: var(--text-h);
+  font-size: clamp(25px, 3vw, 34px);
+  line-height: 1.18;
+  letter-spacing: -0.5px;
+}
+
+.np-about-idea-card,
+.np-about-card,
+.np-about-theme-card,
+.np-about-cta {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--code-bg);
+}
+
+.np-about-idea-card {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  padding: 28px;
+}
+
+.np-about-prose-card {
+  display: block;
+  max-width: none;
+}
+
+.np-about-prose-card p + p {
+  margin-top: 18px;
+}
+
+.np-about-idea-card p {
+  margin: 0;
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.np-about-principles,
+.np-about-experience,
+.np-about-themes {
+  display: grid;
+  gap: 20px;
+}
+
+.np-about-principles {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.np-about-experience {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.np-about-experience .np-about-card {
+  grid-column: span 2;
+}
+
+.np-about-experience .np-about-card:nth-child(4) {
+  grid-column: 2 / span 2;
+}
+
+.np-about-experience .np-about-card:nth-child(5) {
+  grid-column: 4 / span 2;
+}
+
+.np-about-card {
+  min-height: 190px;
+  padding: 24px;
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.np-about-card:hover,
+.np-about-theme-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-border);
+  box-shadow: 0 8px 28px -8px var(--accent-bg), 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.np-about-card-number {
+  display: block;
+  margin-bottom: 32px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.np-about-card h3,
+.np-about-theme-card h3 {
+  margin: 0 0 8px;
+  color: var(--text-h);
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.np-about-card p,
+.np-about-theme-card p {
+  margin: 0;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.np-about-section-intro {
+  max-width: 740px;
+  margin: -8px 0 24px;
+  color: var(--text);
+  font-size: 15.5px;
+  line-height: 1.7;
+}
+
+.np-about-themes {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.np-about-theme-card {
+  min-height: 260px;
+  padding: 20px;
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.np-about-theme-preview {
+  height: 92px;
+  margin-bottom: 18px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background:
+    linear-gradient(90deg, transparent 0 18%, currentColor 18% 20%, transparent 20% 100%),
+    repeating-linear-gradient(0deg, transparent 0 12px, color-mix(in srgb, currentColor 18%, transparent) 12px 13px);
+  color: #8991a5;
+  background-color: #f4f3ef;
+}
+
+.np-about-theme-pure-black {
+  color: #aab0c0;
+  background-color: #000;
+}
+
+.np-about-theme-native,
+.np-about-theme-gpu-dark,
+.np-about-theme-scan-dark,
+.np-about-theme-preserve {
+  color: #d4d8e2;
+  background-color: #171922;
+}
+
+.np-about-theme-smart {
+  color: #bcc3d0;
+  background-color: #292d38;
+}
+
+.np-about-theme-scan-dark {
+  filter: grayscale(0.9) contrast(1.15);
+}
+
+.np-about-theme-preserve {
+  background:
+    linear-gradient(135deg, rgba(183, 144, 99, 0.28), transparent),
+    #20222a;
+}
+
+.np-about-theme-card .np-about-theme-subtitle {
+  margin: -3px 0 10px;
+  color: var(--accent);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.np-about-vision-card {
+  min-height: 170px;
+}
+
+.np-about-vision-card .np-about-vision-question {
+  color: var(--text-h);
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.np-about-cta {
+  box-sizing: border-box;
+  margin: 12px 0 32px;
+  padding: clamp(32px, 6vw, 56px);
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 0, var(--accent-bg), transparent 55%),
+    var(--code-bg);
+}
+
+.np-about-cta .np-about-label {
+  margin-bottom: 14px;
+}
+
+.np-about-cta h2 {
+  max-width: 680px;
+  margin: 0 auto 12px;
+  color: var(--text-h);
+  font-size: clamp(28px, 4vw, 42px);
+  line-height: 1.15;
+  letter-spacing: -1px;
+}
+
+.np-about-cta > p:not(.np-about-label) {
+  margin: 0 0 24px;
+  color: var(--text);
+  font-size: 15px;
+}
+
+.np-about-cta button {
+  padding: 12px 18px;
+  border: 1px solid var(--accent);
+  border-radius: 9px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.np-about-cta button:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.np-about-cta-meta {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 18px;
+  color: var(--text);
+  font-size: 13px;
+}
+
+.np-about-cta-meta span + span::before {
+  content: "·";
+  margin-right: 16px;
+  color: var(--accent);
+}
+
+.np-about-credit {
+  color: var(--text);
+  font-size: 13px;
+  text-align: center;
+}
+
+.np-about-credit span {
+  color: var(--accent);
+}
+
+@media (max-width: 860px) {
+  .np-about-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .np-about-principles,
+  .np-about-themes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .np-about-idea-card {
+    grid-template-columns: 1fr;
+  }
+
+  .np-about-experience {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .np-about-experience .np-about-card,
+  .np-about-experience .np-about-card:nth-child(4),
+  .np-about-experience .np-about-card:nth-child(5) {
+    grid-column: auto;
+  }
+
+  .np-about-vision-card {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .np-about-hero {
+    margin-bottom: 48px;
+  }
+
+  .np-about-hero h1 {
+    font-size: 42px;
+  }
+
+  .np-about-section {
+    margin-bottom: 48px;
+  }
+
+  .np-about-section-heading {
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .np-about-section-heading > span {
+    width: 48px;
+    height: 48px;
+  }
+
+  .np-about-principles,
+  .np-about-experience,
+  .np-about-themes {
+    grid-template-columns: 1fr;
+  }
+
+  .np-about-card {
+    min-height: 0;
+  }
+
+  .np-about-card-number {
+    margin-bottom: 20px;
+  }
+
+  .np-about-idea-card {
+    padding: 22px;
+  }
+
+  .np-about-theme-card {
+    min-height: 0;
+  }
+
+  .np-about-cta-meta {
+    align-items: center;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .np-about-cta-meta span + span::before {
+    content: "";
+    margin: 0;
+  }
+}
