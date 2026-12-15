@@ -33,6 +33,10 @@ import {
   PanelTop,
   Gauge,
   Focus as FocusIconL,
+  Shield,
+  LockKeyhole,
+  WifiOff,
+  BadgeDollarSign,
 } from "lucide-react";
 
 // Unified icon layer — all icons come from lucide-react (outlined style).
@@ -71,3 +75,7 @@ export const MinimalIcon = (p) => <BookOpen {...p} />;
 export const SpeedIcon = (p) => <Gauge {...p} />;
 export const FocusIcon = (p) => <FocusIconL {...p} />;
 export const CloudOffIcon = (p) => <CloudOff {...p} />;
+export const ShieldIcon = (p) => <Shield {...p} />;
+export const LockKeyholeIcon = (p) => <LockKeyhole {...p} />;
+export const WifiOffIcon = (p) => <WifiOff {...p} />;
+export const FreeIcon = (p) => <BadgeDollarSign {...p} />;

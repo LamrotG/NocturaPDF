@@ -4,48 +4,76 @@ import SiteHeader from "../components/SiteHeader.jsx";
 import SiteFooter from "../components/SiteFooter.jsx";
 import { PlusIcon } from "../../reader/components/icons.jsx";
 import {
-  FocusIcon,
   InstantIcon,
   MinimalIcon,
-  NoAccountIcon,
-  OfflineIcon,
   SpeedIcon,
+  ShieldIcon,
+  LockKeyholeIcon,
+  WifiOffIcon,
+  FreeIcon,
 } from "../../reader/components/icons.jsx";
 import heroArtwork from "../main.png";
 import footerArtwork from "../footer.png";
 
 const FEATURES = [
   {
-    icon: OfflineIcon,
-    title: "Always Free",
-    description: "Offline PDF reading at no cost, with no premium tier.",
+    icon: "privacy",
+    title: "Private by Default",
+    description: "Your PDFs stay on your device. No uploads or account required.",
   },
   {
-    icon: NoAccountIcon,
-    title: "No account, files stay local.",
-    description: "Your PDFs stay on your device while you read, including offline.",
+    icon: WifiOffIcon,
+    title: "Read Anywhere",
+    description: "Open and read your documents offline, whenever you need them.",
   },
   {
     icon: InstantIcon,
-    title: "Instant Access",
-    description: "No setup steps. Just open a file and read.",
+    title: "Ready in Seconds",
+    description: "No registration or complicated setup. Open a PDF and get started.",
   },
   {
     icon: MinimalIcon,
-    title: "Minimal Interface",
-    description: "A clean layout that keeps focus on your document.",
+    title: "Built for Reading",
+    description: "A clean workspace that keeps your document at the center.",
   },
   {
     icon: SpeedIcon,
-    title: "Fast Performance",
-    description: "Smooth scrolling and zoom, even on large files.",
+    title: "Smooth Navigation",
+    description: "Navigate pages, scroll and zoom through your documents smoothly.",
   },
   {
-    icon: FocusIcon,
-    title: "Distraction Free",
-    description: "A calm reading environment with nothing pulling your attention.",
+    icon: FreeIcon,
+    title: "Free to Use",
+    description: "Essential PDF reading without subscriptions or premium tiers.",
   },
 ];
+
+const WHY_CARDS = [
+  {
+    title: "Your files remain yours.",
+    description: "No account, no unnecessary uploads. Your documents stay on your device.",
+  },
+  {
+    title: "Reading comes first.",
+    description: "No cluttered dashboards or distracting extras. Just your document and the tools you need.",
+  },
+  {
+    title: "No paywall for the essentials.",
+    description: "A free reading experience without subscription tiers or premium restrictions.",
+  },
+];
+
+function PrivacyIcon({ size = 20 }) {
+  return (
+    <span className="np-private-icon" aria-hidden="true" style={{ width: size, height: size }}>
+      <ShieldIcon size={size} />
+      <LockKeyholeIcon
+        size={Math.max(8, Math.round(size * 0.42))}
+        className="np-private-icon-lock"
+      />
+    </span>
+  );
+}
 
 function Hero({ onStartReading }) {
   return (
@@ -112,7 +140,9 @@ function Features() {
                 marginBottom: 14,
               }}
             >
-              {React.createElement(icon, { size: 20 })}
+              {icon === "privacy"
+                ? <PrivacyIcon size={20} />
+                : React.createElement(icon, { size: 20 })}
             </span>
             <div style={{ fontSize: 15, fontWeight: 600, color: "var(--text-h)", marginBottom: 6 }}>
               {title}
@@ -121,6 +151,33 @@ function Features() {
           </div>
         ))}
       </div>
+    </section>
+  );
+}
+
+function WhyNocturaPDF() {
+  return (
+    <section className="np-why">
+      <div className="np-why-heading">
+        <h2>Why NocturaPDF?</h2>
+       {/*<p className="np-why-subheading">
+          <strong>Your documents deserve a better reading experience.</strong>
+        </p>*/}
+        <p>
+          Most PDF readers come with features you may never need. NocturaPDF
+          takes a simpler approach: a comfortable place to read, with the
+          essentials in reach and nothing getting in your way.
+        </p>
+      </div>
+      <div className="np-why-grid">
+        {WHY_CARDS.map(({ title, description }) => (
+          <article className="np-why-card" key={title}>
+            <h3>{title}</h3>
+            <p>{description}</p>
+          </article>
+        ))}
+      </div>
+      <p className="np-why-closing">Less managing documents. More time reading them.</p>
     </section>
   );
 }
@@ -226,6 +283,7 @@ export default function LandingPage({ onStartReading, onNavigate }) {
       <SiteHeader onNavigate={onNavigate} />
       <Hero onStartReading={onStartReading} />
       <Features />
+      <WhyNocturaPDF />
       <FAQ />
       <div className="np-footer-artwork">
         <img
